@@ -12,11 +12,17 @@ export const siteContent = {
   limiar: {
     eyebrow: 'Território Autoral · Gravura, Escrita e Pele',
     title: 'Por que isso precisa existir?',
+    titleParts: {
+      top: 'POR QUE ISSO',
+      emphasis: 'PRECISA',
+      tail: 'EXISTIR?',
+    },
     lead:
       'Quando a execução técnica pode ser simulada em segundos por ferramentas e fórmulas prontas, o verdadeiro gargalo deixa de ser o "como fazer" e volta a ser a urgência.',
     manifesto:
       'Este espaço nasce fora da pressa algorítmica. É um arquivo vivo de investigação gráfica, reflexão sobre o ofício e demarcação clara entre a tatuagem como serviço de vitrine e a tatuagem como mecanismo de ritual e permanência na carne.',
     plateIndex: 'PRANCHA 00 · LIMIAR',
+    plateFigure: 'FIG. I — FUNDAMENTAÇÃO',
     plateCaption:
       'Nem toda tatuagem é arte. O que importa aqui é o ponto exato onde a tinta deixa de ser ornamento e vira cicatriz simbólica.',
     portals: [

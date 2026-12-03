@@ -2,6 +2,39 @@ import { initTheme } from './modules/theme.js';
 import { createModalController } from './modules/modal.js';
 import { initRouter } from './modules/router.js';
 
+/**
+ * Controla a barra fina de progresso editorial no topo do viewport.
+ */
+function initReadingProgress(progressEl) {
+  if (!progressEl) return { refresh: () => {} };
+
+  let rafId = null;
+
+  const update = () => {
+    rafId = null;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollable <= 120) {
+      progressEl.classList.remove('is-visible');
+      progressEl.style.transform = 'scaleX(0)';
+      return;
+    }
+
+    const ratio = Math.min(1, Math.max(0, window.scrollY / scrollable));
+    progressEl.classList.toggle('is-visible', ratio > 0.01);
+    progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  };
+
+  const scheduleUpdate = () => {
+    if (rafId !== null) return;
+    rafId = window.requestAnimationFrame(update);
+  };
+
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+  return { refresh: scheduleUpdate };
+}
+
 function bootstrap() {
   const appRoot = document.getElementById('app-root');
   const modalRoot = document.getElementById('modal-root');
@@ -9,6 +42,7 @@ function bootstrap() {
   const menuToggle = document.getElementById('menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
   const footerYear = document.getElementById('footer-year');
+  const readingProgressEl = document.getElementById('reading-progress');
 
   if (footerYear) {
     footerYear.textContent = String(new Date().getFullYear());
@@ -16,6 +50,7 @@ function bootstrap() {
 
   initTheme(themeToggle);
   const modal = createModalController(modalRoot);
+  const readingProgress = initReadingProgress(readingProgressEl);
 
   const navLinks = Array.from(document.querySelectorAll('[data-route]'));
 
@@ -33,6 +68,7 @@ function bootstrap() {
       }
     });
     closeMobileMenu();
+    readingProgress.refresh();
   };
 
   const router = initRouter({

@@ -1,5 +1,8 @@
 import { siteContent } from '../data/siteContent.js';
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+
 /**
  * Helper seguro para criar elementos DOM sem HTML injection.
  */
@@ -7,6 +10,12 @@ function el(tag, className = '', text = '') {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text) node.textContent = text;
+  return node;
+}
+
+function svgEl(tag, attrs = {}) {
+  const node = document.createElementNS(SVG_NS, tag);
+  Object.entries(attrs).forEach(([key, val]) => node.setAttribute(key, String(val)));
   return node;
 }
 
@@ -22,30 +31,128 @@ function createQuoteBlock(quote, extraClass = '') {
 }
 
 /**
- * Emblema geométrico minimalista em SVG para a prancha de abertura.
+ * Cantoneira geométrica/alquímica em SVG fino (1px) para a Prancha 00.
  */
-function createEngravingEmblem() {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 120 120');
-  svg.setAttribute('width', '132');
-  svg.setAttribute('height', '132');
-  svg.setAttribute('aria-hidden', 'true');
-
-  const shapes = [
-    ['circle', { cx: '60', cy: '60', r: '46', fill: 'none', stroke: 'currentColor', 'stroke-width': '0.9' }],
-    ['polygon', { points: '60,12 96,60 60,108 24,60', fill: 'none', stroke: 'currentColor', 'stroke-width': '0.9' }],
-    ['line', { x1: '60', y1: '6', x2: '60', y2: '114', stroke: 'currentColor', 'stroke-width': '0.7' }],
-    ['line', { x1: '14', y1: '60', x2: '106', y2: '60', stroke: 'currentColor', 'stroke-width': '0.7' }],
-    ['circle', { cx: '60', cy: '60', r: '4', fill: 'currentColor' }],
-  ];
-
-  shapes.forEach(([tag, attrs]) => {
-    const shape = document.createElementNS(ns, tag);
-    Object.entries(attrs).forEach(([key, val]) => shape.setAttribute(key, val));
-    svg.appendChild(shape);
+function createPlateCorner(positionClass) {
+  const svg = svgEl('svg', {
+    viewBox: '0 0 28 28',
+    class: `plate-corner ${positionClass}`,
+    'aria-hidden': 'true',
   });
 
+  svg.append(
+    svgEl('path', {
+      d: 'M1 27 V1 H27',
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': '0.9',
+    }),
+    svgEl('path', {
+      d: 'M1 14 A13 13 0 0 0 14 1',
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': '0.75',
+      opacity: '0.75',
+    }),
+    svgEl('circle', {
+      cx: '5.5',
+      cy: '5.5',
+      r: '1.2',
+      fill: 'currentColor',
+    })
+  );
+
+  return svg;
+}
+
+/**
+ * Astrolábio / selo armilar de água-forte em SVG puro.
+ * Inspirado em pranchas de gravura renascentista e tratados arquivais.
+ */
+function createAstrolabeEmblem() {
+  const svg = svgEl('svg', {
+    viewBox: '0 0 240 240',
+    'aria-hidden': 'true',
+  });
+
+  // Anel externo com rotação imperceptivelmente lenta
+  const outerGroup = svgEl('g', { class: 'astrolabe-outer' });
+  outerGroup.append(
+    svgEl('circle', { cx: 120, cy: 120, r: 106, fill: 'none', stroke: 'currentColor', 'stroke-width': '0.7', opacity: '0.55' }),
+    svgEl('circle', { cx: 120, cy: 120, r: 98, fill: 'none', stroke: 'currentColor', 'stroke-width': '0.9', opacity: '0.85' }),
+    svgEl('circle', { cx: 120, cy: 120, r: 92, fill: 'none', stroke: 'currentColor', 'stroke-width': '0.5', 'stroke-dasharray': '2 4', opacity: '0.65' })
+  );
+
+  // Marcações de grau no anel externo
+  for (let i = 0; i < 36; i += 1) {
+    const angle = (i * 10 * Math.PI) / 180;
+    const isMajor = i % 3 === 0;
+    const r1 = isMajor ? 92 : 95;
+    const r2 = 98;
+    outerGroup.append(
+      svgEl('line', {
+        x1: (120 + Math.cos(angle) * r1).toFixed(2),
+        y1: (120 + Math.sin(angle) * r1).toFixed(2),
+        x2: (120 + Math.cos(angle) * r2).toFixed(2),
+        y2: (120 + Math.sin(angle) * r2).toFixed(2),
+        stroke: 'currentColor',
+        'stroke-width': isMajor ? '0.9' : '0.5',
+        opacity: isMajor ? '0.85' : '0.45',
+      })
+    );
+  }
+
+  // Esfera armilar central (meridianos, paralelos e anéis cruzados)
+  const coreGroup = svgEl('g');
+  [
+    ['circle', { cx: 120, cy: 120, r: 78, fill: 'none', stroke: 'currentColor', 'stroke-width': '0.8', opacity: '0.75' }],
+    ['circle', { cx: 120, cy: 120, r: 52, fill: 'none', stroke: 'currentColor', 'stroke-width': '0.65', opacity: '0.65' }],
+    ['circle', { cx: 120, cy: 120, r: 28, fill: 'none', stroke: 'currentColor', 'stroke-width': '0.85', opacity: '0.85' }],
+    ['ellipse', { cx: 120, cy: 120, rx: 78, ry: 34, fill: 'none', stroke: 'currentColor', 'stroke-width': '0.65', opacity: '0.6' }],
+    ['ellipse', { cx: 120, cy: 120, rx: 34, ry: 78, fill: 'none', stroke: 'currentColor', 'stroke-width': '0.65', opacity: '0.6' }],
+    ['ellipse', { cx: 120, cy: 120, rx: 78, ry: 56, fill: 'none', stroke: 'currentColor', 'stroke-width': '0.5', opacity: '0.42' }],
+    ['ellipse', { cx: 120, cy: 120, rx: 56, ry: 78, fill: 'none', stroke: 'currentColor', 'stroke-width': '0.5', opacity: '0.42' }],
+    ['line', { x1: 120, y1: 16, x2: 120, y2: 224, stroke: 'currentColor', 'stroke-width': '0.55', opacity: '0.5' }],
+    ['line', { x1: 16, y1: 120, x2: 224, y2: 120, stroke: 'currentColor', 'stroke-width': '0.55', opacity: '0.5' }],
+    ['line', { x1: 48, y1: 48, x2: 192, y2: 192, stroke: 'currentColor', 'stroke-width': '0.45', opacity: '0.35' }],
+    ['line', { x1: 192, y1: 48, x2: 48, y2: 192, stroke: 'currentColor', 'stroke-width': '0.45', opacity: '0.35' }],
+    // Estrela de oito pontas no núcleo
+    [
+      'polygon',
+      {
+        points: '120,90 125,115 150,120 125,125 120,150 115,125 90,120 115,115',
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': '0.95',
+      },
+    ],
+    [
+      'polygon',
+      {
+        points: '120,104 123,117 136,120 123,123 120,136 117,123 104,120 117,117',
+        fill: 'currentColor',
+        opacity: '0.28',
+      },
+    ],
+    ['circle', { cx: 120, cy: 120, r: 3.2, fill: 'currentColor' }],
+  ].forEach(([tag, attrs]) => {
+    coreGroup.appendChild(svgEl(tag, attrs));
+  });
+
+  // Quatro pontos cardeais com selos circulares pequenos
+  [
+    [120, 32],
+    [208, 120],
+    [120, 208],
+    [32, 120],
+  ].forEach(([cx, cy]) => {
+    coreGroup.append(
+      svgEl('circle', { cx, cy, r: 8, fill: 'var(--bg-plate)', stroke: 'currentColor', 'stroke-width': '0.75' }),
+      svgEl('circle', { cx, cy, r: 2, fill: 'currentColor' })
+    );
+  });
+
+  svg.append(outerGroup, coreGroup);
   return svg;
 }
 
@@ -58,18 +165,36 @@ export function renderLimiar(container, { navigate, signal }) {
 
   const grid = el('div', 'threshold-grid');
 
-  // Coluna esquerda: declaração de território
+  // Coluna esquerda: declaração de território com título de alto contraste
   const introCol = el('div');
+  introCol.appendChild(el('p', 'eyebrow', data.eyebrow));
+
+  const titleEl = el('h1', 'hero-title');
+  if (data.titleParts) {
+    const line1 = el('span', 'hero-title-line', data.titleParts.top);
+    const line2 = el('span', 'hero-title-line');
+    line2.append(
+      el('em', '', data.titleParts.emphasis),
+      document.createTextNode(data.titleParts.tail)
+    );
+    titleEl.append(line1, line2);
+  } else {
+    titleEl.textContent = data.title;
+  }
+
   introCol.append(
-    el('p', 'eyebrow', data.eyebrow),
-    el('h1', 'page-title', data.title),
+    titleEl,
     el('p', 'lead-text', data.lead),
     el('p', 'threshold-manifesto', data.manifesto)
   );
 
   const actions = el('div', 'threshold-actions');
-  const readEssayBtn = el('a', 'btn-primary', 'Ler o Ensaio Central');
+  const readEssayBtn = el('a', 'btn-primary');
   readEssayBtn.href = '#ensaio';
+  readEssayBtn.append(
+    document.createTextNode('Ler o Ensaio Central'),
+    el('span', 'btn-arrow', '→')
+  );
   readEssayBtn.addEventListener(
     'click',
     (e) => {
@@ -93,20 +218,31 @@ export function renderLimiar(container, { navigate, signal }) {
   actions.append(readEssayBtn, pactBtn);
   introCol.appendChild(actions);
 
-  // Coluna direita: prancha de gravura / silêncio
-  const plate = el('aside', 'engraving-plate');
+  // Coluna direita: Prancha 00 com cantoneiras e astrolábio de água-forte
+  const plateColumn = el('aside');
+  const plate = el('div', 'engraving-plate');
   const plateInner = el('div', 'engraving-plate-inner');
+
+  plateInner.append(
+    createPlateCorner('plate-corner--tl'),
+    createPlateCorner('plate-corner--tr'),
+    createPlateCorner('plate-corner--bl'),
+    createPlateCorner('plate-corner--br')
+  );
+
   const emblemWrap = el('div', 'plate-emblem');
-  emblemWrap.appendChild(createEngravingEmblem());
+  emblemWrap.appendChild(createAstrolabeEmblem());
 
   plateInner.append(
     el('span', 'plate-index', data.plateIndex),
     emblemWrap,
-    el('p', 'plate-caption', data.plateCaption)
+    el('p', 'plate-figure', data.plateFigure || 'FIG. I — FUNDAMENTAÇÃO')
   );
-  plate.appendChild(plateInner);
 
-  grid.append(introCol, plate);
+  plate.appendChild(plateInner);
+  plateColumn.append(plate, el('p', 'plate-footnote', data.plateCaption));
+
+  grid.append(introCol, plateColumn);
   shell.appendChild(grid);
 
   // Divisor
@@ -183,12 +319,22 @@ export function renderLimiar(container, { navigate, signal }) {
 }
 
 /**
- * VIEW 2 — O ENSAIO (Mercado vs. Ritual)
+ * VIEW 2 — O ENSAIO (Mercado vs. Ritual · Com sumário sticky e capitular)
  */
 export function renderEnsaio(container, { navigate, signal }) {
   const data = siteContent.ensaio;
   const shell = el('article', 'view-shell');
-  const layout = el('div', 'essay-layout');
+  const layoutGrid = el('div', 'essay-layout-grid');
+
+  // Coluna lateral: Sumário arquival fixo (sticky)
+  const tocAside = el('aside', 'essay-toc');
+  tocAside.setAttribute('aria-label', 'Sumário do ensaio');
+  tocAside.appendChild(el('p', 'essay-toc-label', 'Índice do Fólio'));
+  const tocList = el('ol', 'essay-toc-list');
+  const tocLinks = [];
+
+  // Coluna principal: Leitura editorial
+  const bodyCol = el('div', 'essay-body-col');
 
   const header = el('header', 'essay-header');
   header.append(
@@ -203,11 +349,40 @@ export function renderEnsaio(container, { navigate, signal }) {
     metaRow.appendChild(el('span', '', item));
   });
   header.appendChild(metaRow);
-  layout.appendChild(header);
+  bodyCol.appendChild(header);
 
-  data.sections.forEach((sec) => {
+  const sectionNodes = [];
+
+  data.sections.forEach((sec, index) => {
+    const roman = ROMAN_NUMERALS[index] || String(index + 1);
+    const secId = `ensaio-sec-${index + 1}`;
+    const cleanHeading = sec.heading.replace(/^\d+\.\s*/, '');
+
+    // Item no sumário sticky
+    const tocItem = el('li');
+    const tocBtn = el('button', 'essay-toc-link');
+    tocBtn.type = 'button';
+    if (index === 0) tocBtn.classList.add('is-active');
+    tocBtn.append(el('span', '', `${roman}.`), el('span', '', cleanHeading));
+    tocBtn.addEventListener(
+      'click',
+      () => {
+        const target = document.getElementById(secId);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      },
+      { signal }
+    );
+    tocItem.appendChild(tocBtn);
+    tocList.appendChild(tocItem);
+    tocLinks.push({ id: secId, button: tocBtn });
+
+    // Seção do ensaio
     const sectionEl = el('section', 'essay-section');
-    sectionEl.appendChild(el('h2', '', sec.heading));
+    sectionEl.id = secId;
+    sectionEl.append(
+      el('span', 'essay-section-num', `SEÇÃO ${roman}`),
+      el('h2', '', cleanHeading)
+    );
 
     if (sec.quote) {
       sectionEl.appendChild(createQuoteBlock(sec.quote, 'epigraph-inline'));
@@ -218,8 +393,9 @@ export function renderEnsaio(container, { navigate, signal }) {
     }
 
     if (Array.isArray(sec.paragraphs)) {
-      sec.paragraphs.forEach((pText) => {
-        sectionEl.appendChild(el('p', '', pText));
+      sec.paragraphs.forEach((pText, pIndex) => {
+        const pClass = index === 0 && pIndex === 0 ? 'essay-dropcap' : '';
+        sectionEl.appendChild(el('p', pClass, pText));
       });
     }
 
@@ -260,13 +436,45 @@ export function renderEnsaio(container, { navigate, signal }) {
       sectionEl.appendChild(table);
     }
 
-    layout.appendChild(sectionEl);
+    sectionNodes.push(sectionEl);
+    bodyCol.appendChild(sectionEl);
   });
 
-  // Fecho levando ao Arquivo ou ao Pacto
-  layout.appendChild(el('div', 'divider-rule', '✦'));
+  tocAside.appendChild(tocList);
+
+  // Observador de seção ativa no sumário (limpeza garantida via AbortSignal)
+  if ('IntersectionObserver' in window && sectionNodes.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (!visible) return;
+        tocLinks.forEach(({ id, button }) => {
+          button.classList.toggle('is-active', id === visible.target.id);
+        });
+      },
+      { rootMargin: '-18% 0px -65% 0px', threshold: 0.05 }
+    );
+
+    sectionNodes.forEach((node) => observer.observe(node));
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+  }
+
+  // Fecho levando ao Pacto ou ao Arquivo
+  bodyCol.appendChild(el('div', 'divider-rule', '✦'));
 
   const closingActions = el('div', 'threshold-actions');
+  const toPact = el('a', 'btn-primary');
+  toPact.href = '#pacto';
+  toPact.append(document.createTextNode('Seguir para o Pacto'), el('span', 'btn-arrow', '→'));
+  toPact.addEventListener(
+    'click',
+    (e) => {
+      e.preventDefault();
+      navigate('pacto');
+    },
+    { signal }
+  );
+
   const toArchive = el('a', 'btn-ghost', 'Ver o Arquivo Vivo');
   toArchive.href = '#arquivo';
   toArchive.addEventListener(
@@ -278,21 +486,11 @@ export function renderEnsaio(container, { navigate, signal }) {
     { signal }
   );
 
-  const toPact = el('a', 'btn-primary', 'Seguir para o Pacto');
-  toPact.href = '#pacto';
-  toPact.addEventListener(
-    'click',
-    (e) => {
-      e.preventDefault();
-      navigate('pacto');
-    },
-    { signal }
-  );
-
   closingActions.append(toPact, toArchive);
-  layout.appendChild(closingActions);
+  bodyCol.appendChild(closingActions);
 
-  shell.appendChild(layout);
+  layoutGrid.append(tocAside, bodyCol);
+  shell.appendChild(layoutGrid);
   container.appendChild(shell);
 }
 
@@ -324,7 +522,7 @@ export function renderArquivo(container, { modal, signal }) {
         ? data.entries
         : data.entries.filter((item) => item.category === activeCategory);
 
-    filtered.forEach((entry) => {
+    filtered.forEach((entry, idx) => {
       const card = el('article', 'archive-card');
       const visual = el('div', 'archive-visual');
 
@@ -335,8 +533,9 @@ export function renderArquivo(container, { modal, signal }) {
         img.loading = 'lazy';
         visual.appendChild(img);
       } else {
+        const catCode = `CAT. ${String(idx + 1).padStart(2, '0')}`;
         visual.appendChild(
-          el('div', 'archive-visual-placeholder', `${entry.categoryLabel} · Prancha aguardando curadoria`)
+          el('div', 'archive-visual-placeholder', `${catCode} · ${entry.categoryLabel} · Aguardando curadoria`)
         );
       }
 
@@ -398,11 +597,14 @@ export function renderPesquisa(container, { signal }) {
     el('p', 'lead-text', data.lead)
   );
 
-  // Eixos de reflexão
   const axesGrid = el('div', 'research-axes');
-  data.axes.forEach((axis) => {
+  data.axes.forEach((axis, idx) => {
     const card = el('article', 'axis-card');
-    card.append(el('h3', '', axis.title), el('p', '', axis.description));
+    card.append(
+      el('span', 'book-tag', `EIXO 0${idx + 1}`),
+      el('h3', '', axis.title),
+      el('p', '', axis.description)
+    );
     axesGrid.appendChild(card);
   });
   shell.appendChild(axesGrid);
@@ -427,10 +629,11 @@ export function renderPesquisa(container, { signal }) {
         ? data.library
         : data.library.filter((book) => book.group === activeGroup);
 
-    filtered.forEach((book) => {
+    filtered.forEach((book, idx) => {
       const card = el('article', 'book-entry');
+      const refNum = String(idx + 1).padStart(2, '0');
       card.append(
-        el('span', 'book-tag', book.groupLabel),
+        el('span', 'book-tag', `REF. ${refNum} · ${book.groupLabel}`),
         el('h3', 'book-title', book.title),
         el('p', 'book-author', book.author),
         el('p', 'book-note', book.note)
@@ -494,7 +697,6 @@ export function renderPacto(container, { signal }) {
 
   const grid = el('div', 'pact-grid');
 
-  // Esquerda: termos claros de filtro
   const termsBox = el('aside', 'pact-terms');
   termsBox.appendChild(el('h2', '', data.termsTitle));
   const list = el('ul', 'essay-list');
@@ -503,7 +705,6 @@ export function renderPacto(container, { signal }) {
   });
   termsBox.appendChild(list);
 
-  // Direita: carta estruturada (gera texto pronto para copiar ou abrir por e-mail)
   const form = el('form', 'pact-form');
 
   const createField = (id, labelText, inputEl) => {
@@ -541,8 +742,9 @@ export function renderPacto(container, { signal }) {
   urgencyTextarea.placeholder =
     'Conte sem pressa: que inquietação, travessia ou imagem motiva este contato agora?';
 
-  const submitBtn = el('button', 'btn-primary', 'Preparar Mensagem');
+  const submitBtn = el('button', 'btn-primary');
   submitBtn.type = 'submit';
+  submitBtn.append(document.createTextNode('Preparar Mensagem'), el('span', 'btn-arrow', '→'));
 
   const outputBox = el('div', 'pact-output');
   outputBox.hidden = true;

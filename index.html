@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap"
     rel="stylesheet"
   />
 
@@ -20,6 +20,11 @@
   <link rel="stylesheet" href="./src/styles/main.css" />
 </head>
 <body>
+  <!-- Barra de progresso editorial (1px) -->
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Grade arquitetural de fios finos (hairline grid) + véu de papel/gravura -->
+  <div class="archival-grid-bg" aria-hidden="true"></div>
   <div class="grain-veil" aria-hidden="true"></div>
 
   <header class="site-header" role="banner">
@@ -79,7 +84,7 @@
         ArtOfBlackPlague — Território de investigação gráfica, escrita e inscrição ritual.
       </p>
       <p class="footer-meta">
-        <span>Sem pressa de algoritmo</span>
+        <span>FÓLIO DIGITAL · SEM PRESSA DE ALGORITMO</span>
         <span aria-hidden="true">·</span>
         <span id="footer-year"></span>
       </p>
