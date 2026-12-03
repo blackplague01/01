@@ -1,0 +1,6 @@
+# Arquivos de sistema e utilitários locais
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+abrir_site.bat

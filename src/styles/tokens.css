@@ -1,0 +1,64 @@
+/* ==========================================================================
+   TOKENS DE ATMOSFERA — ArtOfBlackPlague
+   Padrão: Breu & Osso (#0c0d13, #c9a227, osso)
+   Alternativo: Papel & Tinta (monografia impressa, papel cru e nanquim)
+   ========================================================================== */
+
+:root {
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --measure-reading: 68ch;
+  --measure-wide: 1120px;
+  --space-section: clamp(4rem, 8vw, 7rem);
+
+  --ease-slow: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-theme: 360ms var(--ease-slow);
+}
+
+/* MODO 1 — BREU & OSSO (Padrão) */
+:root[data-theme="breu"] {
+  --bg-page: #0c0d13;
+  --bg-surface: #12131c;
+  --bg-elevated: #171924;
+  --bg-quote: rgba(201, 162, 39, 0.04);
+
+  --ink-primary: #e6e0d4;
+  --ink-secondary: #b1a99b;
+  --ink-muted: #7a746a;
+
+  --accent: #c9a227;
+  --accent-soft: rgba(201, 162, 39, 0.16);
+  --accent-hairline: rgba(201, 162, 39, 0.32);
+
+  --border-subtle: rgba(230, 224, 212, 0.1);
+  --border-strong: rgba(201, 162, 39, 0.28);
+
+  --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.78);
+  --grain-opacity: 0.045;
+  --header-blur-bg: rgba(12, 13, 19, 0.88);
+}
+
+/* MODO 2 — PAPEL & TINTA (Leitura de monografia / gravura) */
+:root[data-theme="papel"] {
+  --bg-page: #f2ede3;
+  --bg-surface: #eae3d5;
+  --bg-elevated: #fbf8f1;
+  --bg-quote: rgba(20, 19, 17, 0.035);
+
+  --ink-primary: #171614;
+  --ink-secondary: #433f39;
+  --ink-muted: #716a60;
+
+  --accent: #7a5c14;
+  --accent-soft: rgba(122, 92, 20, 0.1);
+  --accent-hairline: rgba(122, 92, 20, 0.34);
+
+  --border-subtle: rgba(23, 22, 20, 0.13);
+  --border-strong: rgba(23, 22, 20, 0.28);
+
+  --shadow-modal: 0 24px 64px rgba(23, 22, 20, 0.2);
+  --grain-opacity: 0.055;
+  --header-blur-bg: rgba(242, 237, 227, 0.9);
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="breu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtOfBlackPlague — Urgência, Matéria e Ritual</title>
+  <meta
+    name="description"
+    content="Território autoral de ArtOfBlackPlague: ensaios sobre urgência artística, tatuagem como ritual, arquivo de processo e pesquisa."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <div class="grain-veil" aria-hidden="true"></div>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#limiar" class="brand-mark" data-route="limiar" aria-label="ArtOfBlackPlague — Ir para o Limiar">
+        <span class="brand-sigil" aria-hidden="true">✦</span>
+        <span class="brand-name">ArtOfBlackPlague</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#limiar" class="nav-link" data-route="limiar">Limiar</a>
+        <a href="#ensaio" class="nav-link" data-route="ensaio">O Ensaio</a>
+        <a href="#arquivo" class="nav-link" data-route="arquivo">Arquivo Vivo</a>
+        <a href="#pesquisa" class="nav-link" data-route="pesquisa">Pesquisa</a>
+        <a href="#pacto" class="nav-link" data-route="pacto">O Pacto</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Alternar entre Breu & Osso e Papel & Tinta"
+          title="Alternar modo de leitura"
+        >
+          <span class="theme-toggle-dot" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Papel &amp; Tinta</span>
+        </button>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Abrir navegação"
+        >
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Navegação móvel" hidden>
+      <a href="#limiar" class="mobile-nav-link" data-route="limiar">Limiar</a>
+      <a href="#ensaio" class="mobile-nav-link" data-route="ensaio">O Ensaio</a>
+      <a href="#arquivo" class="mobile-nav-link" data-route="arquivo">Arquivo Vivo</a>
+      <a href="#pesquisa" class="mobile-nav-link" data-route="pesquisa">Pesquisa</a>
+      <a href="#pacto" class="mobile-nav-link" data-route="pacto">O Pacto</a>
+    </nav>
+  </header>
+
+  <main id="app-root" class="site-main" tabindex="-1"></main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-statement">
+        ArtOfBlackPlague — Território de investigação gráfica, escrita e inscrição ritual.
+      </p>
+      <p class="footer-meta">
+        <span>Sem pressa de algoritmo</span>
+        <span aria-hidden="true">·</span>
+        <span id="footer-year"></span>
+      </p>
+    </div>
+  </footer>
+
+  <div id="modal-root" class="modal-backdrop" hidden aria-hidden="true"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
