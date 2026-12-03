@@ -1,30 +1,33 @@
-# 07 — Site Autoral (`ArtOfBlackPlague`)
+# ArtOfBlackPlague — Urgência, Matéria e Ritual
 
-Território editorial, arquivo vivo e filtro honesto de interlocução de **ArtOfBlackPlague**. Construído em HTML, CSS e Vanilla JS (ES6 Modules) — sem frameworks pesados nem build obrigatório, pronto para crescer no seu ritmo e publicar em qualquer host estático (Cloudflare Pages, Netlify, GitHub Pages).
+Território editorial, arquivo vivo e filtro honesto de interlocução de **ArtOfBlackPlague**.
 
-## Como visualizar localmente
+* **Site publicado (GitHub Pages):** [https://blackplague01.github.io/01/](https://blackplague01.github.io/01/)
+* **Ativação / status do deploy:** *Settings → Pages → Build and deployment* (`Deploy from a branch` · branch `main` · pasta `/ (root)`).
 
-Clique duas vezes em `abrir_site.bat` ou rode na pasta do projeto:
+---
 
-```powershell
+## Estrutura do território
+
+1. **Limiar (`#limiar`)** — abertura, declaração de território e espaço do registro em vídeo.
+2. **O Ensaio (`#ensaio`)** — *Urgência Artística, Tatuagem e o Lugar do Ritual* (com a distinção *Mercado / Serviço vs. Arte / Ritual*).
+3. **Arquivo Vivo (`#arquivo`)** — cadernos, gravuras, matrizes e inscrições selecionadas na pele.
+4. **Pesquisa (`#pesquisa`)** — eixos de reflexão e biblioteca comentada da urgência.
+5. **O Pacto (`#pacto`)** — filtro honesto de contato e interlocução.
+
+## Como evoluir o site
+
+Quase toda atualização futura acontece em um único arquivo: **[src/data/siteContent.js](src/data/siteContent.js)**.
+
+* **Publicar o vídeo:** preencha `limiar.video.embedUrl` com a URL de incorporação (YouTube/Vimeo).
+* **Adicionar obras no Arquivo Vivo:** salve a imagem em `assets/arquivo/` e aponte `image: './assets/arquivo/arquivo.jpg'` em `arquivo.entries`.
+* **Adicionar links na Biblioteca:** preencha o campo `url` em cada obra de `pesquisa.library`.
+* **Ativar botão de e-mail em O Pacto:** preencha `pacto.contactEmail`.
+
+## Desenvolvimento local
+
+Por usar ES6 Modules nativos (sem build nem frameworks), rode qualquer servidor estático na raiz do projeto — por exemplo:
+
+```bash
 python -m http.server 4173
 ```
-
-Depois abra `http://localhost:4173` no navegador.
-
-## Como evoluir o site no dia a dia
-
-Quase toda evolução futura acontece em um único arquivo: **[src/data/siteContent.js](src/data/siteContent.js)**.
-
-- **Editar textos do Limiar ou do Ensaio:** altere `limiar` e `ensaio.sections`.
-- **Publicar o registro em vídeo:** preencha `limiar.video.embedUrl` com a URL de embed (YouTube/Vimeo) — o bloco reservado vira player automaticamente.
-- **Adicionar gravuras, páginas de caderno ou peles (com consentimento):**
-  1. Salve a imagem em `assets/arquivo/`.
-  2. Adicione ou edite uma entrada em `arquivo.entries` apontando `image: './assets/arquivo/sua-imagem.jpg'`.
-- **Expandir a Biblioteca de Pesquisa:** acrescente livros, cartas ou ensaios em `pesquisa.library`.
-- **Ativar envio direto por e-mail no Pacto:** preencha `pacto.contactEmail`.
-
-## Temas de leitura
-
-- **Breu & Osso** (padrão): paleta sombria editorial (`#0c0d13`, `#c9a227`, osso).
-- **Papel & Tinta**: leitura clara em tom de papel de gravura e nanquim, alternável no topo e salva no navegador.
